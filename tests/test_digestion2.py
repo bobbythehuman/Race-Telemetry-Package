@@ -1,26 +1,18 @@
 """
-Comprehensive PyTest suite for digestion.py
+Unit tests for advanced digestion behavior in src/RaceTelemetry/digestion.py.
 
-Covers:
-    - new_byte_to_string
-    - unpack_array
-    - apply_enum
-    - dynamic_ingest
-    - _inverse_enums (indirectly, via dynamic_ingest)
-
-Test types included: unit tests (happy path, edge case, error handling).
-No network/database/external services are involved in this module, so no
-integration/performance/mocking-of-externals sections are required - the
-module is pure in-memory data transformation over ctypes structures.
+These tests cover byte-string edge cases, ctypes array conversion, enum
+resolution and invalid values, reverse enum-map caching, recursive packet
+ingestion, nested structures and unions, field discriminators, and real
+F1 event packet layouts.
 """
 
 import ctypes
 import logging
+import pytest
 from importlib import import_module
 from enum import Enum
 from types import SimpleNamespace
-
-import pytest
 
 from src.RaceTelemetry.digestion import (
     new_byte_to_string,

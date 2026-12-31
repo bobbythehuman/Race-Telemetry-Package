@@ -1,16 +1,17 @@
 """
-Pytest suite for storage.py: CentralStorage and ReadOnlyStorage.
+Unit and concurrency tests for CentralStorage and ReadOnlyStorage in src/RaceTelemetry/storage.py.
 
-Run with:  pytest test_storage.py -v
+These tests verify packet registration and initialization, history/latest
+writes, common-field extraction, read-only snapshots, duplicate packet
+names, invalid writes, thread-safe updates, and storage performance.
 """
 
-# from __future__ import annotations
+from __future__ import annotations
 
 import threading
 import time
-from types import SimpleNamespace
-
 import pytest
+from types import SimpleNamespace
 
 from src.RaceTelemetry.storage import (
     CentralStorage,

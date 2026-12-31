@@ -1,15 +1,21 @@
 """
-Test suite for digestion.py
+Unit tests for ctypes and enum conversion helpers in src/RaceTelemetry/digestion.py.
 
-Run with:
-    pip install pytest --break-system-packages   # if not already installed
-    pytest test_digestion.py -v
+These tests cover byte-string decoding, ctypes array unpacking, enum mode
+conversion and fallback behavior, recursive packet ingestion, inherited
+enums, and representative signed, unsigned, floating-point, character,
+array, nested-structure, and pointer fields.
 """
 
 import ctypes
 import enum
-from typing import Any
 import pytest
+from typing import Any
+
+try:
+    FinalStrEnum = (enum.StrEnum,)
+except AttributeError:
+    FinalStrEnum = (str, enum.Enum)
 
 from src.RaceTelemetry.digestion import (
     new_byte_to_string,
@@ -203,7 +209,7 @@ class Colour(enum.IntEnum):
     BLUE = 2
 
 
-class Tire(enum.StrEnum):
+class Tire(*FinalStrEnum):
     FRONT_LEFT = "FL"
     FRONT_RIGHT = "FR"
     REAR_LEFT = "RL"

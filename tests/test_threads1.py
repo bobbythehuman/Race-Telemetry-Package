@@ -1,7 +1,9 @@
 """
-Pytest suite for threads.py: ThreadSupervisor.
+Unit and lifecycle tests for ThreadSupervisor in src/RaceTelemetry/threads.py.
 
-Run with:  pytest test_threads.py -v
+These tests cover initial state, worker registration and validation, thread
+mode and manual-stop flags, stop-event behavior, thread startup/shutdown,
+wait handling, full lifecycle integration, and lightweight stress behavior.
 """
 
 # from __future__ import annotations
@@ -9,9 +11,8 @@ Run with:  pytest test_threads.py -v
 import logging
 import threading
 import time
-from unittest.mock import MagicMock, patch
-
 import pytest
+from unittest.mock import MagicMock, patch
 
 from src.RaceTelemetry.threads import (
     ThreadSupervisor,

@@ -1,33 +1,19 @@
 """
-Comprehensive pytest suite for RaceTelemetry.receiver
-=======================================================
+Hermetic unit tests for UDPReceiver and SharedMemoryReceiver in src/RaceTelemetry/receivers.py.
 
-Covers ``UDPReceiver`` and ``SharedMemoryReceiver`` in receivers.py.
-
-Design notes
-------------
-* All I/O (sockets, mmap) and collaborators (``PacketRouter``,
-  ``ThreadSupervisor``, ``TelemetryConfig``) are mocked - these tests are
-  pure unit tests with no real network or shared-memory access, so they
-  are fast and hermetic.
-* ``config`` objects are built with ``types.SimpleNamespace`` so tests only
-  need to set the attributes that matter for that scenario; everything
-  else defaults to a safe "off" value.
-* ``supervisor._is_still_active`` is normally driven with a
-  ``side_effect`` list so loops run a known, finite number of times
-  instead of spinning forever.
-
-* Heartbeat tests verify the current ``_packet_counter`` lifecycle and the
-    configured heartbeat callback without requiring a real socket.
+These tests verify initialization, handshake callbacks, UDP and shared-memory
+packet retrieval, receive-loop lifecycle and heartbeat behavior, mmap setup,
+socket/memory errors, and stop conditions. Sockets, mmaps, configuration, and
+thread supervisors are mocked so no real network or OS shared-memory access is
+used.
 """
 
 # from __future__ import annotations
 
 import socket
 from types import SimpleNamespace
-from unittest.mock import ANY, MagicMock, call, patch
-
 import pytest
+from unittest.mock import ANY, MagicMock, call, patch
 
 from src.RaceTelemetry.receivers import (
     SharedMemoryReceiver,

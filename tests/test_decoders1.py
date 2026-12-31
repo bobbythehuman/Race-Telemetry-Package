@@ -1,31 +1,19 @@
 """
-Pytest suite for decoders.py: StaticDecoding.
+Unit and integration tests for StaticDecoding in src/RaceTelemetry/decoders.py.
 
-IMPORTANT — package layout:
-`decoders.py` uses a relative package import
-and a `RaceTelemetry.main` reference under TYPE_CHECKING, so it must live
-inside a package. Place this test file so that the following exists:
-
-    RaceTelemetry/
-        __init__.py
-        decoders.py      <- the file under test
-        config.py         <- TelemetryConfig (used for the integration tests)
-        digestion.py       <- must exist at runtime; see stub below if you
-                               don't already have a real implementation
-    test_decoders.py      <- this file, next to the RaceTelemetry/ folder
-
-If you don't have a real `digestion.py` yet, this minimal stub is enough to
-Run with:  pytest test_decoders.py -v
+These tests verify decoder initialization and logging, ctypes packet
+construction by size, packet-ID/header decoding, ambiguous-size handling,
+invalid and missing configuration, real TelemetryConfig integration, and
+basic decode performance.
 """
 
 # from __future__ import annotations
 
 import ctypes
 import logging
+import pytest
 from types import SimpleNamespace
 # from unittest.mock import MagicMock
-
-import pytest
 
 from src.RaceTelemetry.decoders import StaticDecoding
 from src.RaceTelemetry.config import TelemetryConfig

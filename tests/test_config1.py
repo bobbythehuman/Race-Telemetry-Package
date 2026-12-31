@@ -1,16 +1,18 @@
 """
-Pytest suite for config.py: TelemetryConfig.
+Unit tests for TelemetryConfig in src/RaceTelemetry/config.py.
 
-Run with:  pytest test_config.py -v
+These tests verify default configuration state, metadata loading and cache
+behavior, ctypes packet sizing, local/destination IP validation, enum modes,
+logging, error handling, a realistic setup sequence, and IP-validation
+performance.
 """
 
 # from __future__ import annotations
 
 import ctypes
+import pytest
 import logging
 from unittest.mock import MagicMock
-
-import pytest
 
 from src.RaceTelemetry.config import TelemetryConfig
 

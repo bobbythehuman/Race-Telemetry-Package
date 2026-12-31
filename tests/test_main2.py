@@ -1,9 +1,8 @@
-"""Integration-style tests for TelemetryManager orchestration."""
-
-from types import SimpleNamespace
-from unittest.mock import MagicMock
+"""Orchestration tests for TelemetryManager packet generation, telemetry reads, network listening, and lifecycle methods."""
 
 import pytest
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 from src.RaceTelemetry.main import TelemetryManager
 

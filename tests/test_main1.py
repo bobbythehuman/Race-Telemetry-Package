@@ -1,8 +1,7 @@
-"""Tests for TelemetryManager configuration and storage integration."""
-
-from types import SimpleNamespace
+"""Unit tests for TelemetryManager configuration, storage, transport, decoder, and lifecycle integration."""
 
 import pytest
+from types import SimpleNamespace
 
 from src.RaceTelemetry.main import CentralStorage, ReadOnlyStorage, TelemetryManager
 from src.RaceTelemetry.decoders import IracingDynamicDecoder, StaticDecoding

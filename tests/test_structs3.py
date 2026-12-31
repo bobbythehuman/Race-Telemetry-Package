@@ -1,10 +1,18 @@
+'''
+Integration and conditional-dependency tests for specific telemetry structures.
+
+These tests verify Assetto Corsa UDP handshake packet construction and socket
+messages, Gran Turismo 7 Salsa20 nonce/decryption behavior, and the required
+optional dependencies for GT7 and iRacing decoding.
+'''
+
+
 from __future__ import annotations
 
 import struct
+import pytest
 from types import SimpleNamespace
 from unittest.mock import Mock
-
-import pytest
 
 from src.RaceTelemetry.config import TelemetryConfig
 from src.RaceTelemetry.data_structures import AC_UDP_struct, GT7_struct

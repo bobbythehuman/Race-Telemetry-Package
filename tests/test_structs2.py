@@ -1,10 +1,13 @@
 """
-Pattern-level tests that apply to every `<GAME>_struct.py` module.
+Pattern tests for enum declarations across every game-specific structure module.
 
-Verifies enums are setup correctly
+These tests verify that enum mappings reference actual Enum types and fields,
+enum members are present and accessible, StrEnum values behave as strings,
+and fields are not assigned conflicting enum mappings.
 """
 
 from __future__ import annotations
+
 import pytest
 from typing import Iterable
 
@@ -123,7 +126,8 @@ class TestEnumValidity:
 
         # Only test if Python 3.11+
         if version_info < (3, 11):
-            pytest.skip("StrEnum requires Python 3.11+")
+            # pytest.skip("StrEnum requires Python 3.11+")
+            pytest.xfail("StrEnum requires Python 3.11+")
 
         from enum import StrEnum
 

@@ -1,17 +1,18 @@
 """
-Pattern-level tests that apply to every `<GAME>_struct.py` module.
+Pattern tests for every game-specific metadata and packet structure module.
 
-MetaData should follow the same pattern across every game,
-while the packet data structures themselves are game-specific.
+These tests verify that every MetaData class exposes the shared configuration
+shape, every registered ctypes packet is valid and initialized safely, field
+names and offsets are consistent, enum references are real fields, and packed
+structures contain no alignment gaps or duplicate field names.
 """
 
 from __future__ import annotations
 
 import ctypes
+import pytest
 from typing import Iterable
 from collections.abc import Callable
-
-import pytest
 
 from src.RaceTelemetry.DataStructures import *
 
