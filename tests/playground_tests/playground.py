@@ -5,24 +5,17 @@ Architecture:
     - Thread 2+     : user-defined worker threads with read-only access to storage
 """
 
-# TODO
-# do readme
-# auto find files from data_structure folder then retreive metaData class
-# create a folder for worker functions
+
 
 import time
 import threading
 
-from support.server import ReadOnlyStorage, telemetryManager
+from RaceTelemetry import TelemetryManager
+from RaceTelemetry.DataStructures import PC2_MetaData, FH6_MetaData, F1_2024_MetaData
+from RaceTelemetry.DataStructures import BNG_MetaData, AC_SM_MetaData, AC_UDP_MetaData, RaceRoom_MetaData
 
-from data_structures.F1_2024_struct import MetaData as F12024MetaData
-from data_structures.BNG_struct import MetaData as BNGMetaData
-from data_structures.PC2_struct import MetaData as PC2MetaData
-from data_structures.FH4_struct import MetaData as FH4MetaData
-from data_structures.FH5_struct import MetaData as FH5MetaData
-from data_structures.FM7_struct import MetaData as FM7MetaData
-from data_structures.FM8_struct import MetaData as FM8MetaData
-from data_structures.AC_UDP_struct import MetaData as ACMetaData
+from RaceTelemetry.storage import ReadOnlyStorage
+
 
 # from data_structures.GT7_struct import MetaData as GT7MetaData
 
@@ -104,15 +97,14 @@ def example_worker_thread(worker_id: int, ro_storage: ReadOnlyStorage, stop_even
 
 def main() -> None:
     # Setup active metadata and local IP
-    # ACTIVE_META = F12024MetaData
-    # ACTIVE_META = BNGMetaData
-    # ACTIVE_META = PC2MetaData
-    # ACTIVE_META = FM7MetaData
+    # ACTIVE_META = F1_2024_MetaData
+    # ACTIVE_META = BNG_MetaData
+    # ACTIVE_META = PC2_MetaData
     # ACTIVE_META = FM8MetaData
-    ACTIVE_META = FH4MetaData
-    # ACTIVE_META = FH5MetaData
+    ACTIVE_META = FH6_MetaData
     # ACTIVE_META = GT7MetaData
-    # ACTIVE_META = ACMetaData
+    # ACTIVE_META = AC_SM_MetaData
+    # ACTIVE_META = AC_UDP_MetaData
 
     # --
 
