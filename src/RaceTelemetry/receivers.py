@@ -116,7 +116,7 @@ class UDPReceiver:
         data: bytes | Any | None = None
         try:
             data, _ = sock.recvfrom(self.FULLBUFFERSIZE)  # TODO could verify ip matches destination IP
-        except TimeoutError:
+        except (TimeoutError, socket.timeout):
             if self.config.heartbeat_func:
                 self.config.heartbeat_func(sock, self.heartBeatDestination)
                 self._packet_counter = 0

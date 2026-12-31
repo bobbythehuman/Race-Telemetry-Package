@@ -16,7 +16,7 @@ from __future__ import annotations
 import ctypes
 import logging
 
-from enum import Enum
+from enum import Enum, Flag
 from functools import lru_cache
 from types import SimpleNamespace
 from typing import Any
@@ -56,7 +56,7 @@ def _convert_value(value: Any, _fields_to_include=None) -> Any:
         # convert bytes to a string
         return new_byte_to_string(value)
 
-    elif isinstance(value, ctypes.Array):
+    elif isinstance(value, (ctypes.Array, list)):
         # manage each item in array seperatly
         return unpack_array(value)
 
@@ -160,10 +160,18 @@ def apply_enum(value: Any, enumType: type[Enum] | None, enumMode: int = 0) -> An
         elif enumMode == 1:
             value = enumType(value).value
         elif enumMode == 2:
-            value = enumType(value).name
+            enum_value = enumType(value)
+            if isinstance(enum_value, Flag) and enum_value.name is None:
+                value = "|".join(
+                    flag.name
+                    for flag in enumType
+                    if flag.value and (enum_value & flag) == flag
+                )
+            else:
+                value = enum_value.name
 
-    except ValueError:
-        LOGGER.warning("[ENUM] [Warning]\tvalue %r is not a valid enum member of %r", value, enumType)
+    except (TypeError, ValueError):
+        LOGGER.warning("[ENUM] [Warning]\tvalue %r is not a valid enum member of %r, with enumMode %d", value, enumType, enumMode)
         # If the value is not a valid enum member, keep it as is
         pass
 
@@ -229,6 +237,7 @@ def dynamic_ingest(packet: ctypes.Structure | ctypes.Union | type | SimpleNamesp
             else:
                 value = _convert_value(value, _fields_to_include=active_member)
 
+        # Apply enum conversion if the attribute has a corresponding enum type
         if source_attr in inverseEnums:
             all_enum_type = inverseEnums[source_attr]
 
