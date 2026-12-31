@@ -159,6 +159,9 @@ class CarUDPData(DataTypes.STRUCTURE):
 
 class UDPPacket(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
+    _array_counts_ = {
+        "m_car_data": "m_num_cars",
+    }
     _fields_ = [
         ("m_time",                      DataTypes.FLOAT),
         ("m_lapTime",                   DataTypes.FLOAT),

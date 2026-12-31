@@ -539,8 +539,12 @@ class PacketSessionData(DataTypes.STRUCTURE):
     _enums_: dict[type, tuple[str, ...]] = {
         TRACK_ID: ("m_trackId",),
     }
+    _array_counts_ = {
+        "m_marshalZones": "m_numMarshalZones",
+        "m_weatherForecastSamples": "m_numWeatherForecastSamples",
+    }
     _fields_ = [
-        ("m_header",                            PacketHeader),                          # Header
+        ("m_header",                            PacketHeader),                    # Header
         ("m_weather",                           DataTypes.UNSIGNED_INT8),         # Weather - 0 = clear, 1 = light cloud, 2 = overcast, 3 = light rain, 4 = heavy rain, 5 = storm
         ("m_trackTemperature",                  DataTypes.SIGNED_INT8),           # Track temp. in degrees celsius
         ("m_airTemperature",                    DataTypes.SIGNED_INT8),           # Air temp. in degrees celsius
@@ -557,11 +561,11 @@ class PacketSessionData(DataTypes.STRUCTURE):
         ("m_spectatorCarIndex",                 DataTypes.UNSIGNED_INT8),         # Index of the car being spectated
         ("m_sliProNativeSupport",               DataTypes.UNSIGNED_INT8),         # SLI Pro support, 0 = inactive, 1 = active
         ("m_numMarshalZones",                   DataTypes.UNSIGNED_INT8),         # Number of marshal zones to follow
-        ("m_marshalZones",                      MarshalZone * 21),                      # List of marshal zones – max 21
+        ("m_marshalZones",                      MarshalZone * 21),                # List of marshal zones – max 21
         ("m_safetyCarStatus",                   DataTypes.UNSIGNED_INT8),         # 0 = no safety car, 1 = full, 2 = virtual, 3 = formation lap
         ("m_networkGame",                       DataTypes.UNSIGNED_INT8),         # 0 = offline, 1 = online
         ("m_numWeatherForecastSamples",         DataTypes.UNSIGNED_INT8),         # Number of weather samples to follow
-        ("m_weatherForecastSamples",            WeatherForecastSample * 20),            # Array of weather forecast samples
+        ("m_weatherForecastSamples",            WeatherForecastSample * 20),      # Array of weather forecast samples
     ]
 
 
@@ -860,9 +864,12 @@ class FinalClassificationData(DataTypes.STRUCTURE):
 
 class PacketFinalClassificationData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
+    _array_counts_ = {
+        "m_classificationData": "m_numCars",
+    }
     _fields_ = [
-        ("m_header",                PacketHeader),                      # Header
-        ("m_numCars",               DataTypes.UNSIGNED_INT8),     # Number of cars in the final classification
+        ("m_header",                PacketHeader),                  # Header
+        ("m_numCars",               DataTypes.UNSIGNED_INT8),       # Number of cars in the final classification
         ("m_classificationData",    FinalClassificationData * 22),
     ]
 
@@ -870,6 +877,7 @@ class PacketFinalClassificationData(DataTypes.STRUCTURE):
 ### Lobby Info Packet -- Two every second when in the lobby -- 1169 bytes
 
 class LobbyInfoData(DataTypes.STRUCTURE):
+    _pack_ = 1
     _enums_: dict[type, tuple[str, ...]] = {
         TEAM_ID: ("m_teamId",),
         NATIONALITY_ID: ("m_nationality",),
@@ -883,9 +891,12 @@ class LobbyInfoData(DataTypes.STRUCTURE):
     ]
 
 class PacketLobbyInfoData(DataTypes.STRUCTURE):
+    _array_counts_ = {
+        "m_lobbyPlayers": "m_numPlayers",
+    }
     _fields_ = [
-        ("m_header",        PacketHeader),                      # Header Packet specific data
-        ("m_numPlayers",    DataTypes.UNSIGNED_INT8),     # Number of players in the lobby data
+        ("m_header",        PacketHeader),                  # Header Packet specific data
+        ("m_numPlayers",    DataTypes.UNSIGNED_INT8),       # Number of players in the lobby data
         ("m_lobbyPlayers",  LobbyInfoData * 22),
     ]
 

@@ -361,6 +361,9 @@ class PacketSessionData(DataTypes.STRUCTURE):
     _enums_: dict[type, tuple[str, ...]] = {
         TRACK_ID: ("m_trackId",),
     }
+    _array_counts_ = {
+        "m_marshalZones": "m_numMarshalZones",
+    }
     _fields_ = [
         ("m_header",                            PacketHeader),				# Header
         ("m_weather",                           DataTypes.UNSIGNED_INT8),	# Weather - 0 = clear, 1 = light cloud, 2 = overcast, 3 = light rain, 4 = heavy rain, 5 = storm
@@ -478,12 +481,11 @@ class CarSetupData(DataTypes.STRUCTURE):
         ("m_rearSuspensionHeight",      DataTypes.UNSIGNED_INT8),     # Rear ride height
         ("m_brakePressure",             DataTypes.UNSIGNED_INT8),     # Brake pressure (percentage)
         ("m_brakeBias",                 DataTypes.UNSIGNED_INT8),     # Brake bias (percentage)
-        ("m_frontTyrePressure",      DataTypes.FLOAT),             # Front tyre pressure (PSI)
-        ("m_rearTyrePressure",     DataTypes.FLOAT),             # Rear tyre pressure (PSI)
+        ("m_frontTyrePressure",         DataTypes.FLOAT),             # Front tyre pressure (PSI)
+        ("m_rearTyrePressure",          DataTypes.FLOAT),             # Rear tyre pressure (PSI)
         ("m_ballast",                   DataTypes.UNSIGNED_INT8),     # Ballast
         ("m_fuelLoad",                  DataTypes.FLOAT),             # Fuel load
     ]
-
 
 class PacketCarSetupData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
@@ -498,22 +500,21 @@ class PacketCarSetupData(DataTypes.STRUCTURE):
 class CarTelemetryData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
     _fields_ = [
-        ("m_speed",                     DataTypes.UNSIGNED_INT16),        # Speed of car in kilometres per hour
-        ("m_throttle",                  DataTypes.UNSIGNED_INT8),                 # Amount of throttle applied (0.0 to 1.0)
-        ("m_steer",                     DataTypes.SIGNED_INT8),                 # Steering (-1.0 (full lock left) to 1.0 (full lock right))
-        ("m_brake",                     DataTypes.UNSIGNED_INT8),                 # Amount of brake applied (0.0 to 1.0)
-        ("m_clutch",                    DataTypes.UNSIGNED_INT8),         # Amount of clutch applied (0 to 100)
-        ("m_gear",                      DataTypes.SIGNED_INT8),           # Gear selected (1-8, N=0, R=-1)
-        ("m_engineRpm",                 DataTypes.UNSIGNED_INT16),        # Engine RPM
-        ("m_drs",                       DataTypes.UNSIGNED_INT8),         # 0 = off, 1 = on
-        ("m_revLightsPercent",          DataTypes.UNSIGNED_INT8),         # Rev lights indicator (percentage)
-        ("m_brakesTemperature",         DataTypes.UNSIGNED_INT16 * 4),    # Brakes temperature (celsius)
-        ("m_tyresSurfaceTemperature",   DataTypes.UNSIGNED_INT16 * 4),     # Tyres surface temperature (celsius)
-        ("m_tyresInnerTemperature",     DataTypes.UNSIGNED_INT16 * 4),     # Tyres inner temperature (celsius)
-        ("m_engineTemperature",         DataTypes.UNSIGNED_INT16),        # Engine temperature (celsius)
-        ("m_tyresPressure",             DataTypes.FLOAT * 4),             # Tyres pressure (PSI)
+        ("m_speed",                     DataTypes.UNSIGNED_INT16),          # Speed of car in kilometres per hour
+        ("m_throttle",                  DataTypes.UNSIGNED_INT8),           # Amount of throttle applied (0.0 to 1.0)
+        ("m_steer",                     DataTypes.SIGNED_INT8),             # Steering (-1.0 (full lock left) to 1.0 (full lock right))
+        ("m_brake",                     DataTypes.UNSIGNED_INT8),           # Amount of brake applied (0.0 to 1.0)
+        ("m_clutch",                    DataTypes.UNSIGNED_INT8),           # Amount of clutch applied (0 to 100)
+        ("m_gear",                      DataTypes.SIGNED_INT8),             # Gear selected (1-8, N=0, R=-1)
+        ("m_engineRpm",                 DataTypes.UNSIGNED_INT16),          # Engine RPM
+        ("m_drs",                       DataTypes.UNSIGNED_INT8),           # 0 = off, 1 = on
+        ("m_revLightsPercent",          DataTypes.UNSIGNED_INT8),           # Rev lights indicator (percentage)
+        ("m_brakesTemperature",         DataTypes.UNSIGNED_INT16 * 4),      # Brakes temperature (celsius)
+        ("m_tyresSurfaceTemperature",   DataTypes.UNSIGNED_INT16 * 4),      # Tyres surface temperature (celsius)
+        ("m_tyresInnerTemperature",     DataTypes.UNSIGNED_INT16 * 4),      # Tyres inner temperature (celsius)
+        ("m_engineTemperature",         DataTypes.UNSIGNED_INT16),          # Engine temperature (celsius)
+        ("m_tyresPressure",             DataTypes.FLOAT * 4),               # Tyres pressure (PSI)
     ]
-
 
 class PacketCarTelemetryData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
@@ -562,7 +563,6 @@ class CarStatusData(DataTypes.STRUCTURE):
         ("m_ersHarvestedThisLapMguh",   DataTypes.FLOAT),             # ERS energy harvested this lap by MGU-H
         ("m_ersDeployedThisLap",        DataTypes.FLOAT),             # ERS energy deployed this lap
     ]
-
 
 class PacketCarStatusData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small

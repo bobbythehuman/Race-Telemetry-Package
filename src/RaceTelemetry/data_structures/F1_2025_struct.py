@@ -825,6 +825,11 @@ class PacketSessionData(DataTypes.STRUCTURE):
         GAME_MODE: ("m_gameMode",),
         RULESET: ("m_ruleSet",),
     }
+    _array_counts_ = {
+        "m_marshalZones": "m_numMarshalZones",
+        "m_weatherForecastSamples": "m_numWeatherForecastSamples",
+        "m_weekendStructure": "m_numSessionsInWeekend",
+    }
     _fields_ = [
         ("m_header",                            PacketHeader),                          # Header
         ("m_weather",                           DataTypes.UNSIGNED_INT8),         # Weather - 0 = clear, 1 = light cloud, 2 = overcast, 3 = light rain, 4 = heavy rain, 5 = storm
@@ -1297,6 +1302,9 @@ class FinalClassificationData(DataTypes.STRUCTURE):
 
 class PacketFinalClassificationData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small (1020 instead of at least 1264 bytes)
+    _array_counts_ = {
+        "m_classificationData": "m_numCars",
+    }
     _fields_ = [
         ("m_header",                PacketHeader),                      # Header
         ("m_numCars",               DataTypes.UNSIGNED_INT8),     # Number of cars in the final classification
@@ -1307,6 +1315,7 @@ class PacketFinalClassificationData(DataTypes.STRUCTURE):
 ### Lobby Info Packet -- Two every second when in the lobby -- 954 bytes
 
 class LobbyInfoData(DataTypes.STRUCTURE):
+    _pack_ = 1
     _enums_: dict[type, tuple[str, ...]] = {
         TEAM_ID: ("m_teamId",),
         NATIONALITY_ID: ("m_nationality",),
@@ -1325,6 +1334,9 @@ class LobbyInfoData(DataTypes.STRUCTURE):
     ]
 
 class PacketLobbyInfoData(DataTypes.STRUCTURE):
+    _array_counts_ = {
+        "m_lobbyPlayers": "m_numPlayers",
+    }
     _fields_ = [
         ("m_header",        PacketHeader),                      # Header Packet specific data
         ("m_numPlayers",    DataTypes.UNSIGNED_INT8),     # Number of players in the lobby data
@@ -1394,6 +1406,10 @@ class TyreStintHistoryData(DataTypes.STRUCTURE):
 
 class PacketSessionHistoryData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small (1460 instead of at least 1660 bytes)
+    _array_counts_ = {
+        "m_lapHistoryData": "m_numLaps",
+        "m_tyreStintsHistoryData": "m_numTyreStints",
+    }
     _fields_ = [
         ("m_header",                    PacketHeader),                      # Header
         ("m_carIdx",                    DataTypes.UNSIGNED_INT8),     # Index of the car this lap data relates to
@@ -1427,10 +1443,10 @@ class TyreSetData(DataTypes.STRUCTURE):
 class PacketTyreSetsData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small (231 instead of at least 272 bytes)
     _fields_ = [
-        ("m_header",        PacketHeader),                      # Header
-        ("m_carIdx",        DataTypes.UNSIGNED_INT8),     # Index of the car this data relates to
-        ("m_tyreSetData",   TyreSetData * 20),                  # 13 (dry) + 7 (wet)
-        ("m_fittedIdx",     DataTypes.UNSIGNED_INT8),     # Index into array of fitted tyre
+        ("m_header",        PacketHeader),                  # Header
+        ("m_carIdx",        DataTypes.UNSIGNED_INT8),       # Index of the car this data relates to
+        ("m_tyreSetData",   TyreSetData * 20),              # 13 (dry) + 7 (wet)
+        ("m_fittedIdx",     DataTypes.UNSIGNED_INT8),       # Index into array of fitted tyre
     ]
 
 
@@ -1508,11 +1524,14 @@ class PacketTimeTrialData(DataTypes.STRUCTURE):
 
 class PacketLapPositionsData(DataTypes.STRUCTURE):
     _pack_ = 1
+    _array_counts_ = {
+        "m_positionForVehicleIdx": "m_numLaps",
+    }
     _fields_ = [
-        ("m_header",                    PacketHeader),                              # Header
-        ("m_numLaps",                   DataTypes.UNSIGNED_INT8),             # Number of laps in the data
-        ("m_lapStart",                  DataTypes.UNSIGNED_INT8),             # Index of the lap where the data starts, 0 indexed
-        ("m_positionForVehicleIdx",     DataTypes.UNSIGNED_INT8 * 50 * 22),   # Array holding the position of the car in a given lap, 0 if no record
+        ("m_header",                    PacketHeader),                          # Header
+        ("m_numLaps",                   DataTypes.UNSIGNED_INT8),               # Number of laps in the data
+        ("m_lapStart",                  DataTypes.UNSIGNED_INT8),               # Index of the lap where the data starts, 0 indexed
+        ("m_positionForVehicleIdx",     DataTypes.UNSIGNED_INT8 * 50 * 22),     # Array holding the position of the car in a given lap, 0 if no record
     ]
 
 

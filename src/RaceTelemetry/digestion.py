@@ -217,12 +217,25 @@ def dynamic_ingest(packet: ctypes.Structure | ctypes.Union | type | SimpleNamesp
 
     # reverse enum dictionary so attribute references an enum
     inverseEnums = _inverse_enums(packet.__class__)
-    unionDiscriminators = getattr(packet.__class__, "_union_discriminators_", {})
+    unionDiscriminators: dict[str, tuple[str, dict[str, str]]] = getattr(packet.__class__, "_union_discriminators_", {})
+    arrayCountPairs: dict[str, str] = getattr(packet.__class__, "_array_counts_", {})
 
     for source_attr, value in attrs.items():
         # TODO check if value references the parent if so return None or empty array
+        
+        # Handle array counts: if the attribute is an array, check if there's a corresponding count field. If the count field is missing, raise an error. If the count field is present, convert the value normally.
+        arrayFieldCount = arrayCountPairs.get(source_attr)
+        if arrayFieldCount:
+            arrayCountValueRaw = attrs.get(arrayFieldCount)
+            if arrayCountValueRaw is None:
+                raise ValueError(f"Array count field {arrayFieldCount!r} is missing from {packetName}")
+            
+            arrayCountValue = _convert_value(arrayCountValueRaw)
+            arrayCountValue = 1 if arrayCountValue < 1 else arrayCountValue
+            value = value[:arrayCountValue]
 
-        discriminator = unionDiscriminators.get(source_attr)
+        # Handle union discriminators: if the attribute is part of a union, check the discriminator field to determine which member is active. If the discriminator value doesn't match any known member, set the value to None.
+        discriminator: tuple[str, dict[str, str]] | None = unionDiscriminators.get(source_attr)
         if discriminator is None:
             value = _convert_value(value)
         else:

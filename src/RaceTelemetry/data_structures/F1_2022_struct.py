@@ -699,6 +699,10 @@ class PacketSessionData(DataTypes.STRUCTURE):
         GAME_MODE: ("m_gameMode",),
         RULESET: ("m_ruleSet",),
     }
+    _array_counts_ = {
+        "m_marshalZones": "m_numMarshalZones",
+        "m_weatherForecastSamples": "m_numWeatherForecastSamples",
+    }
     _fields_ = [
         ("m_header",                            PacketHeader),                          # Header
         ("m_weather",                           DataTypes.UNSIGNED_INT8),         # Weather - 0 = clear, 1 = light cloud, 2 = overcast, 3 = light rain, 4 = heavy rain, 5 = storm
@@ -780,10 +784,10 @@ class LapData(DataTypes.STRUCTURE):
 class PacketLapData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
     _fields_ = [
-        ("m_header",                PacketHeader),                      # Header
-        ("m_lapData",               LapData * 22),                      # Lap data for all cars on track
-        ("m_timeTrialPBCarIdx",     DataTypes.UNSIGNED_INT8),     # Index of Personal Best car in time trial (255 if invalid)
-        ("m_timeTrialRivalCarIdx",  DataTypes.UNSIGNED_INT8),     # Index of Rival car in time trial (255 if invalid)
+        ("m_header",                PacketHeader),                  # Header
+        ("m_lapData",               LapData * 22),                  # Lap data for all cars on track
+        ("m_timeTrialPBCarIdx",     DataTypes.UNSIGNED_INT8),       # Index of Personal Best car in time trial (255 if invalid)
+        ("m_timeTrialRivalCarIdx",  DataTypes.UNSIGNED_INT8),       # Index of Rival car in time trial (255 if invalid)
     ]
 
 
@@ -1076,6 +1080,9 @@ class FinalClassificationData(DataTypes.STRUCTURE):
 
 class PacketFinalClassificationData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
+    _array_counts_ = {
+        "m_classificationData": "m_numCars",
+    }
     _fields_ = [
         ("m_header",                PacketHeader),				# Header
         ("m_numCars",               DataTypes.UNSIGNED_INT8),	# Number of cars in the final classification
@@ -1086,6 +1093,7 @@ class PacketFinalClassificationData(DataTypes.STRUCTURE):
 ### Lobby Info Packet -- Two every second when in the lobby -- 1191 bytes
 
 class LobbyInfoData(DataTypes.STRUCTURE):
+    _pack_ = 1
     _enums_: dict[type, tuple[str, ...]] = {
         TEAM_ID: ("m_teamId",),
         NATIONALITY_ID: ("m_nationality",),
@@ -1100,6 +1108,9 @@ class LobbyInfoData(DataTypes.STRUCTURE):
     ]
 
 class PacketLobbyInfoData(DataTypes.STRUCTURE):
+    _array_counts_ = {
+        "m_lobbyPlayers": "m_numPlayers",
+    }
     _fields_ = [
         ("m_header",        PacketHeader),				# Header Packet specific data
         ("m_numPlayers",    DataTypes.UNSIGNED_INT8),	# Number of players in the lobby data
@@ -1165,6 +1176,10 @@ class TyreStintHistoryData(DataTypes.STRUCTURE):
 
 class PacketSessionHistoryData(DataTypes.STRUCTURE):
     _pack_ = 1 # !!REQUIRED - is required or error occurs - Buffer size too small
+    _array_counts_ = {
+        "m_lapHistoryData": "m_numLaps",
+        "m_tyreStintsHistoryData": "m_numTyreStints",
+    }
     _fields_ = [
         ("m_header",                    PacketHeader),				# Header
         ("m_carIdx",                    DataTypes.UNSIGNED_INT8),	# Index of the car this lap data relates to

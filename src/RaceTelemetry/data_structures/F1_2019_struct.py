@@ -441,8 +441,11 @@ class PacketSessionData(DataTypes.STRUCTURE):
     _enums_: dict[type, tuple[str, ...]] = {
         TRACK_ID: ("m_trackId",),
     }
+    _array_counts_ = {
+        "m_marshalZones": "m_numMarshalZones",
+    }
     _fields_ = [
-        ("m_header",                            PacketHeader),                          # Header
+        ("m_header",                            PacketHeader),                    # Header
         ("m_weather",                           DataTypes.UNSIGNED_INT8),         # Weather - 0 = clear, 1 = light cloud, 2 = overcast, 3 = light rain, 4 = heavy rain, 5 = storm
         ("m_trackTemperature",                  DataTypes.SIGNED_INT8),           # Track temp. in degrees celsius
         ("m_airTemperature",                    DataTypes.SIGNED_INT8),           # Air temp. in degrees celsius
@@ -459,7 +462,7 @@ class PacketSessionData(DataTypes.STRUCTURE):
         ("m_spectatorCarIndex",                 DataTypes.UNSIGNED_INT8),         # Index of the car being spectated
         ("m_sliProNativeSupport",               DataTypes.UNSIGNED_INT8),         # SLI Pro support, 0 = inactive, 1 = active
         ("m_numMarshalZones",                   DataTypes.UNSIGNED_INT8),         # Number of marshal zones to follow
-        ("m_marshalZones",                      MarshalZone * 21),                      # List of marshal zones – max 21
+        ("m_marshalZones",                      MarshalZone * 21),                # List of marshal zones – max 21
         ("m_safetyCarStatus",                   DataTypes.UNSIGNED_INT8),         # 0 = no safety car, 1 = full, 2 = virtual, 3 = formation lap
         ("m_networkGame",                       DataTypes.UNSIGNED_INT8),         # 0 = offline, 1 = online
     ]
@@ -597,8 +600,8 @@ class CarSetupData(DataTypes.STRUCTURE):
         ("m_rearSuspensionHeight",      DataTypes.UNSIGNED_INT8),     # Rear ride height
         ("m_brakePressure",             DataTypes.UNSIGNED_INT8),     # Brake pressure (percentage)
         ("m_brakeBias",                 DataTypes.UNSIGNED_INT8),     # Brake bias (percentage)
-        ("m_frontTyrePressure",      DataTypes.FLOAT),             # Front tyre pressure (PSI)
-        ("m_rearTyrePressure",     DataTypes.FLOAT),             # Rear tyre pressure (PSI)
+        ("m_frontTyrePressure",         DataTypes.FLOAT),             # Front tyre pressure (PSI)
+        ("m_rearTyrePressure",          DataTypes.FLOAT),             # Rear tyre pressure (PSI)
         ("m_ballast",                   DataTypes.UNSIGNED_INT8),     # Ballast
         ("m_fuelLoad",                  DataTypes.FLOAT),             # Fuel load
     ]
