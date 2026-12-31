@@ -4,7 +4,7 @@ from . import _dataTypes
 import struct
 from enum import Flag
 from sys import version_info
-
+import warnings
 
 # pip install pycryptodome
 try:
@@ -17,9 +17,14 @@ if version_info < (3, 11):
     from enum import Enum
     BaseStrEnum = (str, Enum)  # tuple of bases for older versions
     
-    raise RuntimeError(
-        "StrEnum requires Python 3.11 or higher "
-        f"(you're running {version_info.major}.{version_info.minor})"
+    warnings.warn(
+        f'''
+        StrEnum requires Python 3.11 or higher
+        (you're running {version_info.major}.{version_info.minor})
+        Falling back to using base Enum
+        ''',
+        UserWarning,
+        stacklevel=1
     )
 else:
     from enum import StrEnum

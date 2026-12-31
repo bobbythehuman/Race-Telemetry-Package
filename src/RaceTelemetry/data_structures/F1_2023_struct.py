@@ -3,15 +3,21 @@ from collections.abc import Callable
 from . import _dataTypes
 from enum import Flag, IntEnum
 from sys import version_info
+import warnings
 
 
 if version_info < (3, 11):
     from enum import Enum
     BaseStrEnum = (str, Enum)  # tuple of bases for older versions
     
-    raise RuntimeError(
-        "StrEnum requires Python 3.11 or higher "
-        f"(you're running {version_info.major}.{version_info.minor})"
+    warnings.warn(
+        f'''
+        StrEnum requires Python 3.11 or higher
+        (you're running {version_info.major}.{version_info.minor})
+        Falling back to using base Enum
+        ''',
+        UserWarning,
+        stacklevel=1
     )
 else:
     from enum import StrEnum

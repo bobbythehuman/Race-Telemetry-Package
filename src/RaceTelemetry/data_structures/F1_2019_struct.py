@@ -3,19 +3,25 @@ from collections.abc import Callable
 from . import _dataTypes
 from enum import Flag, IntEnum
 from sys import version_info
+import warnings
 
 
 if version_info < (3, 11):
     from enum import Enum
-    BaseStrEnum = str, Enum  # tuple of bases for older versions
+    BaseStrEnum = (str, Enum)  # tuple of bases for older versions
     
-    raise RuntimeError(
-        "StrEnum requires Python 3.11 or higher "
-        f"(you're running {version_info.major}.{version_info.minor})"
+    warnings.warn(
+        f'''
+        StrEnum requires Python 3.11 or higher
+        (you're running {version_info.major}.{version_info.minor})
+        Falling back to using base Enum
+        ''',
+        UserWarning,
+        stacklevel=1
     )
 else:
     from enum import StrEnum
-    BaseStrEnum = StrEnum  # use StrEnum directly for Python 3.11 and above
+    BaseStrEnum = (StrEnum,)  # tuple with StrEnum for Python 3.11+
 
 
 class DataTypes:
@@ -307,7 +313,7 @@ class NATIONALITY_ID(IntEnum):
     Welsh = 86
     UNKNOWN = 255
 
-class EVENT_STRING_CODE(StrEnum):
+class EVENT_STRING_CODE(*BaseStrEnum):
     Session_Started = "SSTA"
     Session_Ended = "SEND"
     Fastest_Lap = "FTLP"
