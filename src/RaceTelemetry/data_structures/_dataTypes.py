@@ -1,6 +1,8 @@
 # data_structures/ctypes_types.py
 import ctypes
 import platform
+from sys import version_info
+import warnings
 
 STRUCTURE = ctypes.LittleEndianStructure
 UNION = ctypes.Union
@@ -27,7 +29,12 @@ UNSIGNED_UBYTE = ctypes.c_ubyte
 SIGNED_SHORT = ctypes.c_short
 UNSIGNED_USHORT = ctypes.c_ushort
 
-TIME_T = ctypes.c_time_t
+if version_info >= (3, 12):
+    # version 3.12 or higher
+    TIME_T = ctypes.c_time_t
+else:
+    # version 3.12 or lower
+    TIME_T = SIGNED_INT64
 
 CHAR = ctypes.c_char
 

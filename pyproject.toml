@@ -16,7 +16,7 @@ version = "v6.12.13-2"    # [major server] . [minor server] . [data structure ve
 description = "A telemetry package that can extract UDP and Shared Memory data from most racing games."
 readme = "README.md"
 authors = [{ name = "bobbythehuman" }]
-keywords = ["telemetry", "racing", "udp", "shared memory", "data extraction", "game telemetry"]
+keywords = ["telemetry", "racing", "udp", "shared memory", "data extraction", "game telemetry", "race telemetry"]
 requires-python = ">=3.7" # some data structures files require 3.11 cause of enum.strEnum
 classifiers = [
     "Natural Language :: English",
@@ -34,7 +34,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: End Users/Desktop",
     "Intended Audience :: Information Technology",
-
 ]
 license = "LGPL-2.1-only"
 license-files = ["LICENSE"]
@@ -66,6 +65,9 @@ dev = [
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
 
+
+[tool.uv]
+link-mode = "copy"
 
 [[tool.uv.index]]
 name = "testpypi"
