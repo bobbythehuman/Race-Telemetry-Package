@@ -1,16 +1,25 @@
-**/__pycache__
-
-**/RaceTelemetry_bobbythehuman.egg-info
-**/RaceTelemetry.egg-info
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
 
 .pytest_cache
-.venv
 .vscode
-dist
-Packaged_Program
 
 .pypirc
 .python-version
+
+# Virtual environments
+.venv
+
+
+heatmap_*
+
+
+Packaged_Program
 
 requirements.txt
 other.txt

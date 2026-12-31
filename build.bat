@@ -1,11 +1,8 @@
 @echo off
 setlocal enabledelayedexpansion
-@REM  set "PYTHON=%LOCALAPPDATA%\Python\pythoncore-3.14-64\python.exe"
-set "PYTHON=.\.venv\Scripts\python.exe"
-
-if not exist "%PYTHON%" (
-    echo ERROR: Required Python interpreter was not found:
-    echo   %PYTHON%
+where uv >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: uv was not found on PATH.
     exit /b 1
 )
 
@@ -66,8 +63,17 @@ echo Clean complete.
 echo.
 
 REM ---------------------------------------------
-REM 3. Run tests before building
+REM 3. Sync the environment, then run tests
 REM ---------------------------------------------
+echo Syncing environment...
+uv sync --all-extras
+if errorlevel 1 (
+    echo.
+    echo Sync failed. Build aborted.
+    pause
+    exit /b 1
+)
+
 echo Running pytest checks...
 cmd /c run_test.bat
 
@@ -103,7 +109,7 @@ REM ---------------------------------------------
 REM 5. Build the package
 REM ---------------------------------------------
 echo Building package...
-"%PYTHON%" -m build
+uv build
 
 if errorlevel 1 (
     echo.
@@ -130,13 +136,21 @@ if /i not "%CONFIRM%"=="Y" (
     exit /b 0
 )
 
+REM Pick the token for the chosen target, or ask for it
+if "%TARGET%"=="testpypi" (
+    set "UV_PUBLISH_TOKEN=%TESTPYPI_TOKEN%"
+) else (
+    set "UV_PUBLISH_TOKEN=%PYPI_TOKEN%"
+)
+if not defined UV_PUBLISH_TOKEN set /p UV_PUBLISH_TOKEN="Paste your %TARGET% API token: "
+
 echo.
 echo Uploading to %TARGET_NAME%...
 
 if "%TARGET%"=="testpypi" (
-    "%PYTHON%" -m twine upload --repository testpypi dist/*
+    uv publish --publish-url https://test.pypi.org/legacy/
 ) else (
-    "%PYTHON%" -m twine upload dist/*
+    uv publish
 )
 
 if errorlevel 1 (

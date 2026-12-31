@@ -10,35 +10,74 @@ testpaths = ["tests"]
 addopts = ["--import-mode=importlib"]
 
 
-[build-system]
-requires = ["setuptools >= 77.0.3"]
-build-backend = "setuptools.build_meta"
-
-
 [project]
 name = "RaceTelemetry" # this is the PyPI name (can differ from import name)
-version = "v6.12.13-1"    # [major server] . [minor server] . [data structure version] - [package version]
-authors = [{ name = "bobbythehuman" }]
+version = "v6.12.13-2"    # [major server] . [minor server] . [data structure version] - [package version]
 description = "A telemetry package that can extract UDP and Shared Memory data from most racing games."
 readme = "README.md"
+authors = [{ name = "bobbythehuman" }]
+keywords = ["telemetry", "racing", "udp", "shared memory", "data extraction", "game telemetry"]
 requires-python = ">=3.7" # some data structures files require 3.11 cause of enum.strEnum
 classifiers = [
-    "Programming Language :: Python :: 3",
+    "Natural Language :: English",
     "Operating System :: OS Independent",
-]
-license = "LGPL-2.1"
-license-files = ["LICENSE"]
-dependencies = ["typing_extensions>=4.7.1"]
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Games/Entertainment :: Simulation",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
 
-[project.optional-dependencies]
-iracing = [
-    "PyYAML>=6.0.1",
 ]
-gt7 = [
-    "pycryptodome>=3.24.1",
+license = "LGPL-2.1-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "typing-extensions>=4.2.0",
 ]
 
 
 [project.urls]
 Homepage = "https://github.com/bobbythehuman/Race-Telemetry-Package"
 Issues = "https://github.com/bobbythehuman/Race-Telemetry-Package/issues"
+
+
+[project.optional-dependencies]
+iracing = [
+    "pyyaml>=6.0.1",
+]
+gt7 = [
+    "pycryptodome>=3.23.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.4",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
+[tool.uv.build-backend]
+module-name = "RaceTelemetry"
+
+
+
+# [project.scripts]
+# testBeamng = "tests.Game_Specific.BeamNG_Drive.BNG_singleThread:main"
+
